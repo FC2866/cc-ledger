@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  无障碍服务的配置。
+  【为什么 eventTypes 只有这三种】WINDOW_STATE_CHANGED 管页面切换，
+  WINDOW_CONTENT_CHANGED 管金额从占位符变成具体数字，VIEW_TEXT_CHANGED
+  管输入框里用户自己敲金额。其余事件（滚动、触摸探索）对本功能无用，
+  订了只会白烧电。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewTextChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/auto_capture_desc"
+    android:notificationTimeout="100" />
+<!--
+  【为什么不定 packageNames】定死包名等于把功能锁死在我们猜的那几个 App 上。
+  用户可能在银行客户端、外卖平台、便利店小程序里付款，那是另一套包名。
+  真正的过滤器在 CandidateTextExtractor.containsMoney —— 没有金额的窗口
+  一个字节都不上报。这条约束比包名白名单可靠。
+-->

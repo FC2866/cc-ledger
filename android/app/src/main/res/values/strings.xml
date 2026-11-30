@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auto_capture_service_label">CC记账 · 自动记账</string>
+    <!-- 系统语音识别弹层上的提示语（部分 ROM 会显示在识别面板顶部）。 -->
+    <string name="voice_input_prompt">说一句话，比如「昨天午饭 28」</string>
+    <string name="auto_capture_desc">读取付款/收款页面上的金额与商户名，生成一条待确认的记账草稿。不截屏、不上传、不读聊天内容。</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 底不用 bitmap 而用颜色资源：@color/launch_background_color 在
+         values/ 与 values-night/ 里各有一份，浅色 #F6F7FA、深色 #0F1115，
+         与 Flutter 首页第一帧同色。原来是 1×1 的纯黑 PNG 拉伸填充，
+         白天冷启动就是先黑一屏再变白。 -->
+    <item android:drawable="@color/launch_background_color" />
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/splash" />
+    </item>
+</layer-list>

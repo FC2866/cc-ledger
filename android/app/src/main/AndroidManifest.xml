@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 联网只为一件事：把加密备份推到用户自己的 WebDAV（坚果云）。
+         没有这个权限，灾备同步直接失效。 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 键盘按键触感反馈。 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 「聊聊」的语音输入。只在用户长按麦克风的那一刻开录音，识别完
+         立刻释放；录音不落盘、不上传，交给系统自带的识别服务转成文字。 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 悬浮确认框。付款完成时在别人页面底下浮一张「记一笔 / 改详情 / 忽略」的
+         小卡片，需要这个权限才能画在别的应用之上。 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- 显式声明不需要的硬件，避免部分市场按「可能用到」给应用打标签。
+         本应用不上传图片、不读相册、不定位，所以这些能力一个都不申请。 -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application
+        android:label="CC记账"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:hasFragileUserData="false"
+        tools:targetApi="31">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- 自动记账的读屏服务。
+             exported=false：只有系统（拿着 BIND_ACCESSIBILITY_SERVICE 签名级权限的那个）
+             能绑定它，任何普通 App 都拉不起来。
+             accessibilityFlags 里的 flagRetrieveInteractiveWindows 是为了在
+             多窗口/分屏下也能拿到当前活动窗口的文本树。 -->
+        <service
+            android:name=".PaymentAccessibilityService"
+            android:exported="false"
+            android:label="@string/auto_capture_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/auto_capture_service" />
+        </service>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- 【语音识别必须声明这一条】Android 11（API 30）起，应用默认看不见
+             其它应用里声明的服务。SpeechRecognizer.isRecognitionAvailable() 的
+             实现就是「遍历能处理 ACTION_RECOGNIZE_SPEECH 的服务」，包不可见时
+             它恒返回 false —— 于是长按麦克风走进 available() 的 false 分支，
+             界面上一句「这台手机没有语音识别服务」，用户看到的就是「长按没反应」。
+             真机上这个坑只在 targetSdk >= 30 的包里出现，模拟器和 Android 10
+             以下都好好的，所以本地怎么测都过。 -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+    </queries>
+</manifest>

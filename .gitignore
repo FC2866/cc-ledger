@@ -1,0 +1,99 @@
+# ============================================================ Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+.vscode/
+*.log
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+test/.test_coverage.dart
+
+# ============================================================ 平台生成物
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/.kotlin/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Flutter/ephemeral/
+*.generated.dart
+
+# ============================================================ 签名与密钥（绝不入库）
+#
+# 这两个一旦提交，等于把「谁都能给这个应用发更新」的钥匙挂到公网上。
+# 安卓签名密钥丢了还能重新上架换包名；泄露了则是别人能发一个
+# 看起来完全一样的「极速记账」，而系统会认为是同一个应用。
+android/key.properties
+android/keys/
+keys/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+ios/Runner/GoogleService-Info.plist
+
+# ============================================================ 用户数据（本地备份导出物）
+*.db
+*.db-journal
+*.enc
+*.ledger-backup
+ledger_backup_*/
+
+# ============================================================ 截图与产物
+#
+# artifacts/ 与 tools/ui_shots/failures/ 每次重跑都会整目录重写，图片是
+# 「当前代码长什么样」的快照，不是源文件：改了代码就该重出，旧图留着只会
+# 误导 review。需要归档某一版视觉时，另存到 docs/screenshots/<版本号>/ 再提交。
+artifacts/
+tools/ui_shots/failures/
+*.png.tmp
+
+# ============================================================ 构建产物
+# dist/ 是给测试用的签名 APK，体积大且可随时重建，不入库。
+# 需要归档发布包时另外放（对象存储 / 离线硬盘），不要塞进 git。
+dist/
+*.apk
+*.aab
+*.ipa
+
+# 构建脚本把工程复制到纯 ASCII 路径构建，残留目录体积能到几百 MB。
+build_locked_*/
+
+# ============================================================ 本机临时调试文件
+#
+# 下面这些是排查界面时按帧抓的调试产物（截图 / 录屏 / UIA dump）和临时
+# 备份，删了就没了但也不需要保留。曾经有一批进了工作区没被忽略，一个
+# 提交就能把几十兆的调试图和一份 348 MB 的构建副本带上公网。
+.probe_*
+_probe_*
+_dom.png
+.tmp-shots/
+.tmp_fmt/
+.tmp_summary.txt
+
+# ============================================================ 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.cache/
+.fvm/
+
+# ============================================================ DSH 诊断临时文件
+_dsh-diag-backup/
+_session_raw.jsonl

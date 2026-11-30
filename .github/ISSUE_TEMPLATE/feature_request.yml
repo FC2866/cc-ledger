@@ -1,0 +1,52 @@
+name: 功能建议
+description: 想加点什么，或者哪里用着别扭
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个项目的两条硬边界：**不引入后端 / 账号体系**，**不接入第三方统计与广告 SDK**。
+        和这两条冲突的建议不会采纳，其余都可以聊。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在是什么让你不舒服
+      description: 说场景，不用说方案。比如「每月对账时要手工翻三页找一笔」比「加个搜索框」有用
+      placeholder: 我每周日对一次账，想知道这周有没有漏记的，现在只能一页页翻……
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你想到的做法
+      description: 有想法就写，没有就留空
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 试过别的办法吗
+      description: 现在你是怎么绕过这个问题的
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪块
+      multiple: true
+      options:
+        - 记账 / 流水 / 批量操作
+        - 账户与余额
+        - 预算
+        - 项目看板
+        - 复盘（统计图表）
+        - CSV 导入导出
+        - 备份与恢复（WebDAV）
+        - 自动记账（无障碍服务）
+        - 语音输入
+        - 设置页
+        - 界面 / 主题 / 动画
+        - 新平台（iOS / 桌面 / Web）
+    validations:
+      required: false

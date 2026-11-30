@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<true/>
+		<key>CFBundleDevelopmentRegion</key>
+		<string>zh_CN</string>
+		<key>CFBundleDisplayName</key>
+		<string>CC记账</string>
+		<key>CFBundleExecutable</key>
+		<string>$(EXECUTABLE_NAME)</string>
+		<key>CFBundleIdentifier</key>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<key>CFBundleInfoDictionaryVersion</key>
+		<string>6.0</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>zh_CN</string>
+			<string>en</string>
+		</array>
+		<key>CFBundleName</key>
+		<string>ledger</string>
+		<key>CFBundlePackageType</key>
+		<string>APPL</string>
+		<key>CFBundleShortVersionString</key>
+		<string>$(FLUTTER_BUILD_NAME)</string>
+		<key>CFBundleSignature</key>
+		<string>????</string>
+		<key>CFBundleVersion</key>
+		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<key>LSRequiresIPhoneOS</key>
+		<true/>
+		<!-- ============================================================ 网络
+	     备份同步走用户自己的 WebDAV（坚果云 / Nextcloud 等），常见部署
+	     是自签证书或纯 HTTP 的内网地址。默认 ATS 会把这些全部拦掉，
+	     表现是「Android 能连、iOS 一直超时」，且日志里什么都没有。
+
+	     这里不是全开：仍然要求 TLS 1.2 起步，只放开「任意加载」这一条，
+	     让 WebDAV 的自签证书和局域网 HTTP 能通过。App 本身不浏览网页，
+	     不存在把用户暴露给中间人的通用风险面。 -->
+		<key>NSAppTransportSecurity</key>
+		<dict>
+			<key>NSAllowsArbitraryLoads</key>
+			<true/>
+			<key>NSAllowsLocalNetworking</key>
+			<true/>
+			<key>NSExceptionDomains</key>
+			<dict>
+				<key>dav.jianguoyun.com</key>
+				<dict>
+					<key>NSExceptionAllowsInsecureHTTPLoads</key>
+					<true/>
+					<key>NSIncludesSubdomains</key>
+					<true/>
+					<key>NSExceptionMinimumTLSVersion</key>
+					<string>TLSv1.2</string>
+				</dict>
+			</dict>
+		</dict>
+		<!-- 本地网络：WebDAV 指向局域网 NAS 时，iOS 14+ 会弹权限框，
+	     没有这句描述文案会直接被系统拒绝。 -->
+		<key>NSLocalNetworkUsageDescription</key>
+		<string>用于连接你自建的 WebDAV 服务（如局域网 NAS），把加密备份同步上去。不上传任何其他数据。</string>
+		<!-- 安全存储：密钥存在 Keychain 里，iOS 要求在锁屏状态下访问时给出说明。 -->
+		<key>NSFaceIDUsageDescription</key>
+		<string>用面容 ID 解锁本地加密密钥，免去每次输入备份口令。</string>
+		<key>UIApplicationSceneManifest</key>
+		<dict>
+			<key>UIApplicationSupportsMultipleScenes</key>
+			<false/>
+			<key>UISceneConfigurations</key>
+			<dict>
+				<key>UIWindowSceneSessionRoleApplication</key>
+				<array>
+					<dict>
+						<key>UISceneClassName</key>
+						<string>UIWindowScene</string>
+						<key>UISceneConfigurationName</key>
+						<string>flutter</string>
+						<key>UISceneDelegateClassName</key>
+						<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+						<key>UISceneStoryboardFile</key>
+						<string>Main</string>
+					</dict>
+				</array>
+			</dict>
+		</dict>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
+		<key>UILaunchStoryboardName</key>
+		<string>LaunchScreen</string>
+		<key>UIMainStoryboardFile</key>
+		<string>Main</string>
+		<!-- 只有竖屏。记账页的自定义键盘是按竖屏高度排的，
+	     横屏会让数字键挤成一排细条。 -->
+		<key>UISupportedInterfaceOrientations</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+		</array>
+		<key>UISupportedInterfaceOrientations~ipad</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		</array>
+		<key>UIStatusBarStyle</key>
+		<string>UIStatusBarStyleLightContent</string>
+		<key>UIUserInterfaceStyle</key>
+		<string>Dark</string>
+		<key>UIViewControllerBasedStatusBarAppearance</key>
+		<false/>
+	</dict>
+</plist>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色系统的启动背景。与 AppTheme._darkBase 同值（#0E0E10），
+         而不是旧的 #0F1115 —— 首页第一帧就是 #0E0E10，两者本来就该一致。 -->
+    <color name="launch_background_color">#0E0E10</color>
+</resources>
