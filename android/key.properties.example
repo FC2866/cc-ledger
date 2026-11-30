@@ -1,0 +1,15 @@
+# ============================================================ Release 签名配置模板
+#
+# 用法：
+#   1. 生成 keystore（只做一次，丢了就再也无法给已上架的应用发更新）：
+#      keytool -genkey -v -keystore ../keys/upload-keystore.jks \
+#        -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#   2. 复制本文件为 android/key.properties，填真实值
+#   3. android/key.properties 与 keys/ 目录都在 .gitignore 里，不要提交
+#
+# storeFile 是相对 android/app/ 的路径。
+
+storePassword=REPLACE_ME
+keyPassword=REPLACE_ME
+keyAlias=upload
+storeFile=../keys/upload-keystore.jks

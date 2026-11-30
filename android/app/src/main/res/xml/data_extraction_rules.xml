@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ 的备份/迁移规则。
+
+  allowBackup="false" 在 API 31 之后不再覆盖「设备到设备迁移」这条通道，
+  系统仍然会把 app 数据目录打包搬到新手机。这个 App 的库文件本身不加密，
+  加密只发生在导出备份那一刻（AES-256-CBC + PBKDF2），所以系统层面的
+  明文搬迁等于绕过了用户设的口令 —— 必须在这里把两条通道一起关掉。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </device-transfer>
+</data-extraction-rules>

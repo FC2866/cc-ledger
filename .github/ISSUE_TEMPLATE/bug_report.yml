@@ -1,0 +1,63 @@
+name: Bug 报告
+description: 有东西坏了或者不对劲
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提之前先搜一下已有 Issue。报 UI 问题请附截图或录屏，报崩溃请附日志。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 设置页最底部的版本号，形如 0.5.6+76
+      placeholder: 0.5.6+76
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统
+      description: 机型 + Android 版本 + ROM（小米 HyperOS / 华为 HarmonyOS / 原生等）
+      placeholder: Xiaomi 14 / HyperOS 2.0 / Android 15
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你做了什么，期望看到什么，实际看到什么
+      placeholder: |
+        1. 打开记账页，切到「流水」
+        2. 点右上角全选，再切到「明细」
+        3. 期望底部导航回来，实际没回来
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: flutter logs 的输出、崩溃堆栈、或截图（可直接拖进来）
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪块
+      multiple: true
+      options:
+        - 记账 / 流水 / 批量操作
+        - 账户与余额
+        - 预算
+        - 项目看板
+        - 复盘（统计图表）
+        - CSV 导入导出
+        - 备份与恢复（WebDAV）
+        - 自动记账（无障碍服务）
+        - 语音输入
+        - 设置页
+        - 界面 / 主题 / 动画
+        - 其他
+    validations:
+      required: true

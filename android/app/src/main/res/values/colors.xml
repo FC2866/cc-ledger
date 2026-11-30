@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- 浅色系统的启动背景。与 AppTheme._lightBase 同值 —— 差一个色号，
+         冷启动到首帧之间就会看成闪了一下。 -->
+    <color name="launch_background_color">#F6F7FA</color>
+</resources>
