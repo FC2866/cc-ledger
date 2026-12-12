@@ -7,13 +7,15 @@
 
 ```
 $ flutter test
-00:40 +1437: All tests passed!
+00:43 +1554: All tests passed!
 
 $ flutter analyze
-689 issues found. (ran 2.3s)
+708 issues found. (ran 1.9s)
 ```
 
-**1437 个用例、135 个文件、0 失败；`flutter analyze` 689 条全部是 info 级，0 error 0 warning。**
+**1554 个用例、139 个文件、0 失败；`flutter analyze` 708 条全部是 info 级，0 error 0 warning。**
+
+> 下面是这套分层定型时的快照（1437 / 689），结构没变，只是用例数随版本一路上涨。
 
 689 条 info 的构成：467 条 `prefer_interpolation_to_compose_strings`（历史代码里大量 `'a' + b`
 拼接，机械改成插值会动到 300 行文案，留到最后一次性收）、197 条
