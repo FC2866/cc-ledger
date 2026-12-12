@@ -20,6 +20,25 @@
 
 CI 只跑前三道里的前两道 + `flutter test`，见 `.github/workflows/ci.yml`。
 
+### CI runner 与本机不一样，两处必须迁就
+
+**时区。** GitHub 的 Ubuntu runner 跑在 UTC，本机在东八区。任何依赖「本地偏移非零」的断言都会在 CI 上翻车：
+首跑就是 `test/features/projects/project_daily_chart_test.dart` 那条 `todayStart % Duration.millisecondsPerDay != 0` 挂了，
+因为 UTC 里本地零点恰好就是 0 点。
+
+写这类断言时只验证**语义**，不验证**数值特征**：
+
+```dart
+// 别写死要求 offset 存在，用区间与构造方式证同一件事
+expect(todayStart, lessThanOrEqualTo(now.millisecondsSinceEpoch));        // 没取到未来
+expect(now.difference(DateTime.fromMillisecondsSinceEpoch(todayStart)),
+       lessThan(const Duration(days: 1)));                                // 没取到昨天
+expect(DateTime.fromMillisecondsSinceEpoch(todayStart).isUtc, isFalse);   // 走的是本地构造
+if (now.timeZoneOffset != Duration.zero) { /* 有偏移的机器上再顺带证一次 */ }
+```
+
+**字体与像素比。** Linux runner 的字体渲染与 Windows 不同，golden 截图必然全红 —— 所以第四道门禁永不进 CI。
+
 ---
 
 ## 二、发布一个版本
