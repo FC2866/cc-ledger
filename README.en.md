@@ -134,6 +134,7 @@ and the three PR questions. Security reports go through [SECURITY.md](SECURITY.m
 
 | Document | Content |
 |---|---|
+| [docs/README.md](docs/README.md) | Documentation index: maintained docs vs. historical process records |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, dependency direction, data-flow sequence diagram, native-side duties |
 | [docs/DESIGN.md](docs/DESIGN.md) | Data model table by table, core algorithms, backup container format |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | User manual (Chinese): install, daily use, auto capture, backups, FAQ |

@@ -137,6 +137,7 @@ tools/           打包、截图、品牌图生成、PBKDF2 基准
 
 | 文档 | 内容 |
 |---|---|
+| [docs/README.md](docs/README.md) | 文档总索引：哪些是正式文档、哪些是过程记录 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 分层与依赖方向、数据流时序图、原生侧职责、门禁
 | [docs/DESIGN.md](docs/DESIGN.md) | 数据模型逐表说明、核心算法、备份加密格式
 | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | 五条核心设计决策：金额整数、余额事务、纯函数盈亏、加密备份、防抖备份 |
