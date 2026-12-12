@@ -142,6 +142,7 @@ tools/           打包、截图、品牌图生成、PBKDF2 基准
 | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) | 五条核心设计决策：金额整数、余额事务、纯函数盈亏、加密备份、防抖备份 |
 | [docs/FEATURES.md](docs/FEATURES.md) | 全部功能逐条说明与技术选型理由 |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | 使用手册：安装、日常记账、自动记账、备份恢复、常见问题 |
+| [docs/WHY.md](docs/WHY.md) | 为什么做这个：三个决定与它不是什么 |
 | [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md) | 目录结构逐行注释 |
 | [docs/TEST_BASELINE.md](docs/TEST_BASELINE.md) | 测试分层、用例分布、analyze info 构成演变 |
 | [docs/BUILD_AND_RUN.md](docs/BUILD_AND_RUN.md) | 环境、开发命令、逐批交付记录、发布流程 |
