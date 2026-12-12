@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # CI 跑在 GitHub 境外 runner 上，用官方源；国内开发者本地请自行设镜像，见 CONTRIBUTING.md
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  analyze:
+    name: 格式与静态分析
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 依赖
+        run: flutter pub get
+
+      - name: dart format（必须 0 changed）
+        run: dart format --output=none --set-exit-if-changed lib test tools
+
+      - name: flutter analyze（error / warning 必须为 0，info 不计）
+        run: flutter analyze --no-fatal-infos
+
+  test:
+    name: 全量测试
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 依赖
+        run: flutter pub get
+
+      - name: flutter test
+        run: flutter test --reporter expanded
+
+      - name: 上传失败日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: |
+            *.log
+            build/**/*.log
+          retention-days: 7
+          if-no-files-found: ignore
