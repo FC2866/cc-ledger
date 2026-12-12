@@ -85,11 +85,32 @@ void main() {
         tester, <ProjectDailyPoint>[point(todayStart, expense: 500)]);
 
     expect((painterOf(tester) as dynamic).todayStartMs, todayStart);
+
+    // 这条断言必须和 runner 的时区无关：CI 跑在 UTC 上，UTC 里"本地零点"就是 0 点，
+    // 直接断言 % millisecondsPerDay != 0 会在 GitHub Actions 上必红。
+    // 真正要守住的是"取的是本地零点、且落在今天这一格里"：
+    //   1) 不晚于此刻（没取到未来）
+    //   2) 距今不到一天（没取到昨天或更早）
+    //   3) 恰好是本地零点（DateTime(y, m, d) 构造、非 UTC 构造）
+    expect(todayStart, lessThanOrEqualTo(now.millisecondsSinceEpoch));
     expect(
-      todayStart % Duration.millisecondsPerDay,
-      isNot(0),
-      reason: '本地零点在 UTC 下不是 0 点，能证明没用 UTC 口径',
+      now.millisecondsSinceEpoch - todayStart,
+      lessThan(const Duration(days: 1).inMilliseconds),
+      reason: '本地零点不可能比此刻早一天以上',
     );
+    expect(
+      DateTime.fromMillisecondsSinceEpoch(todayStart).isUtc,
+      isFalse,
+      reason: '用本地构造，取到的是本地零点而不是 UTC 零点',
+    );
+    // 只在东八区这类有偏移的机器上顺带证一次"没走 UTC 口径"，UTC 机器上跳过即可。
+    if (now.timeZoneOffset != Duration.zero) {
+      expect(
+        todayStart % Duration.millisecondsPerDay,
+        isNot(0),
+        reason: '本地零点在 UTC 下不是 0 点，能证明没用 UTC 口径',
+      );
+    }
   });
 
   testWidgets('没花钱的那天留在 points 里，才画得出零值底线', (WidgetTester tester) async {
