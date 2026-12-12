@@ -2,10 +2,10 @@
 
 **A local-first, zero-backend personal ledger for Android. Your data never leaves your phone — backups go straight to your own WebDAV (tested with Nutstore / Jianguoyun).**
 
-[![CI](https://github.com/FC2866/cc-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/FC2866/cc-ledger/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FC2866/cc-ledger/ci.yml?branch=main&label=CI)](https://github.com/FC2866/cc-ledger/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)](https://flutter.dev)
-[![Release](https://img.shields.io/badge/release-0.5.6%2B76-success)](../../releases)
+[![Release](https://img.shields.io/github/v/release/FC2866/cc-ledger?label=release&color=success)](../../releases)
 
 | Home | Add | Analytics |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 **个人离线加密记账 App。Local-first，零后端：没有账号，没有服务器，数据只在你自己的手机上，备份只进你自己的 WebDAV（坚果云实测可用）。**
 
-[![CI](https://github.com/FC2866/cc-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/FC2866/cc-ledger/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FC2866/cc-ledger/ci.yml?branch=main&label=CI)](https://github.com/FC2866/cc-ledger/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)](https://flutter.dev)
 [![Release](https://img.shields.io/github/v/release/FC2866/cc-ledger?label=release&color=success)](../../releases)
