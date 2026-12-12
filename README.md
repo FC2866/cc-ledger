@@ -144,6 +144,7 @@ tools/           打包、截图、品牌图生成、PBKDF2 基准
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | 使用手册：安装、日常记账、自动记账、备份恢复、常见问题 |
 | [docs/WHY.md](docs/WHY.md) | 为什么做这个：三个决定与它不是什么 |
 | [docs/LAUNCH.md](docs/LAUNCH.md) | 首次发布文案（V2EX / 少数派 / Reddit）与发布节奏 |
+| [docs/MAINTAINING.md](docs/MAINTAINING.md) | 维护节奏：门禁、发版、issue 分流、审 PR 的三条红线 |
 | [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md) | 目录结构逐行注释 |
 | [docs/TEST_BASELINE.md](docs/TEST_BASELINE.md) | 测试分层、用例分布、analyze info 构成演变 |
 | [docs/BUILD_AND_RUN.md](docs/BUILD_AND_RUN.md) | 环境、开发命令、逐批交付记录、发布流程 |
